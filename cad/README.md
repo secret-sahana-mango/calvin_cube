@@ -2,7 +2,7 @@
 
 These are the 3D-printed items designed on Onshape: enclosures, mounts, and custom joystick attachments for the Calvin Cube.
 
-_**You can click any `.stl` file below to view the interactive 3D model in GitHub!**_
+_**For additional cool-ness, you can click any `.stl` file below to view the interactive 3D model directly in GitHub!**_
 
 * **[`Joystick iteration 1: Arcade-style`](Arcade-Style%20Joystick.stl)** | This was our first iteration, a two-piece arcade-style joystick attachment. It attached to the joystick to enable user control of the visual interface and it fit quite snugly. However, we soon realized that while this style works well for hands that can curl around a stick and apply the necessary force in a specific direction, it would be much harder for our co-designer to operate with his feet. Without an easy attachment or fit mechanism, his foot would just slide right off.
 

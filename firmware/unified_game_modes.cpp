@@ -1,5 +1,8 @@
-//note!! this does not work fully yet since the user cannot exit a game mode once they have started it.
-//tried to make this part of the game -> figured it is too complex for a young user -> we would prolly need to add a sort of clear exit button on our device.
+/*------------------------------
+this integrates all 3 of the game modes with a menu allowing you to select which game mode you'd like.
+ -> note: this does not work fully yet since the user cannot exit a game mode once they have started it.
+ -> tried to make this part of the game -> figured it is too complex for a young user -> we would prolly need to add a sort of clear exit button on our device.
+-------------------------------*/
 
 //common configuration
 #include <ESP32-HUB75-MatrixPanel-I2S-DMA.h> 

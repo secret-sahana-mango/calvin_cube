@@ -1,6 +1,6 @@
-# 3D-Printed Parts (CAD)
+# CAD Files
 
-3D-printed enclosures, mounts, and custom joystick attachments for the Calvin Cube.
+These are the 3D-printed items designed on Onshape: enclosures, mounts, and custom joystick attachments for the Calvin Cube.
 
 _**You can click any `.stl` file below to view the interactive 3D model in GitHub!**_
 

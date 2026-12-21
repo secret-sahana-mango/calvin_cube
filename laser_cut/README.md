@@ -1,6 +1,6 @@
 # Laser-Cut Enclosure Files
 
-Laser-cutting project files (`.xs` for xTool Creative Space) used to prototype the Calvin Cube's outer electronics box. So far, all physical iterations have been cut from `0.16 in` cardboard before moving to plywood for the final version.
+These are our laser-cutting project files (.xs for xTool Creative Space) used to prototype the Calvin Cube's outer electronics box. So far, all physical iterations have been cut from .16 inch cardboard before eventually move to plywood for the final version.
 
 ## Box Iterations
 
@@ -11,7 +11,8 @@ Our original layout was comprised of multiple laser-cut parts we designed based 
   * [Calvin_Electronics_Box_v1_OP.xs](Calvin_Electronics_Box_v1_OP.xs) | the top panel layout
 
 * **Iteration 2 (coordinated tabbed enclosure):**
-  * [`box_file_v2.xs`](box_file_v2.xs) | We updated to use a full-box layout generated using the (goated) **[TabbedBoxMaker](https://github.com/paulh-rnd/TabbedBoxMaker#)** CLI tool so  that our walls interlocked more cleanly without overreliance on our notoriously flimsy tape. Our  specific dimensions were: 275.7 x 147.7 x 100 mm, 4 mm material thickness, 10 mm tabs, 0.1 mm kerf.
+  * [`box_file_v2.xs`](box_file_v2.xs) | Realizing the pitfalls of this structure (aka: the overreliance on our notoriously flimsy tape), we transitioned to use a full-box layout generated using the (goated) **[TabbedBoxMaker](https://github.com/paulh-rnd/TabbedBoxMaker#)** CLI tool so  that our walls automatically interlocked more cleanly.
+  * Our  specific dimensions were: 275.7 x 147.7 x 100 mm, 4 mm material thickness, 10 mm tabs, 0.1 mm kerf.
 
 ## Future Plans!
 * We want to expand the box dimensions slightly to accommodate a screen protector, which will most likely be a 3D-printed bezel with heat-set inserts holding a clear acrylic cover over the LED matrix. The aim of this component is to promote classroom durability.

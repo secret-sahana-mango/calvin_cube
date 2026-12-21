@@ -11,7 +11,7 @@ Our original layout was comprised of multiple laser-cut parts we designed based 
   * [Calvin_Electronics_Box_v1_OP.xs](Calvin_Electronics_Box_v1_OP.xs) | the top panel layout
 
 * **Iteration 2 (coordinated tabbed enclosure):**
-  * [`box_file_v2.xs`](box_file_v2.xs) | Realizing the pitfalls of this structure (aka: the overreliance on our notoriously flimsy tape), we transitioned to use a full-box layout generated using the (goated) **[TabbedBoxMaker](https://github.com/paulh-rnd/TabbedBoxMaker#)** CLI tool so  that our walls automatically interlocked more cleanly.
+  * [box_file_v2.xs](box_file_v2.xs) | Realizing the pitfalls of this structure (aka: the overreliance on our notoriously flimsy tape), we transitioned to use a full-box layout generated using the (goated) **[TabbedBoxMaker](https://github.com/paulh-rnd/TabbedBoxMaker#)** CLI tool so  that our walls automatically interlocked more cleanly.
   * Our  specific dimensions were: 275.7 x 147.7 x 100 mm, 4 mm material thickness, 10 mm tabs, 0.1 mm kerf.
 
 ## Future Plans!

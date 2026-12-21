@@ -6,9 +6,16 @@ Embedded C++ programs written in the Arduino IDE for the **Adafruit ESP32 Feathe
 
 ## Progressive Game Modes
 
-* **[`level1_corner_finder.cpp`](level1_corner_finder.cpp)** | **Level 1: Corner Finder** — Spawns a large (`14x14`), stationary red square in one of the four corners of the display. Pushing the foot joystick diagonally toward the active corner triggers a full-screen green reward flash and selects a new corner.
-* **[`level2_direction_matcher.cpp`](level2_direction_matcher.cpp)** | **Level 2: Direction Matcher** — Displays a large (`12x12`), high-brightness red square moving slowly in a set direction (Up, Down, Left, or Right). Pushing the joystick in the matching direction flashes the display green before spawning a new path.
-* **[`game_mode.cpp`](game_mode.cpp)** | **Level 3: Target Hunting** *(Primary active mode)* — Combines full 2D steering with collision detection. Guides a `4x4` blue player square using deadzone thresholds (`< 1500` and `> 3500`) to hit randomly spawned `8x8` yellow targets (`generateObstacle()`).
+In order to reflect a young child's improving hand-eye coordination and skills, we decided to ___________________.
+
+**[level1_corner_finder.cpp](level1_corner_finder.cpp)**
+* **Level 1: Corner Finder**: In this level, a large (14x14), stationary red square is randomly spawned in one of the four corners of the display. The user must push the foot joystick diagonally toward the active corner in order to trigger a full-screen green reward flash and select a new corner.
+
+**[level2_direction_matcher.cpp](level2_direction_matcher.cpp)**
+* **Level 2: Direction Matcher** — Displays a large (`12x12`), high-brightness red square moving slowly in a set direction (Up, Down, Left, or Right). Pushing the joystick in the matching direction flashes the display green before spawning a new path.
+
+**[`game_mode.cpp`](game_mode.cpp)**
+* **Level 3: Target Hunting** *(this is our main active mode as it works the best!)* — Combines full 2D steering with collision detection. Guides a `4x4` blue player square using deadzone thresholds (`< 1500` and `> 3500`) to hit randomly spawned `8x8` yellow targets (`generateObstacle()`).
 
 ## Hardware Calibration & Diagnostic Tests
 

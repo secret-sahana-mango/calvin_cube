@@ -1,3 +1,4 @@
+
 # Build Progression Photos
 
 Here is some visual documentation of our journey through the Calvin Cube's wiring, assembly, matrix debugging, and enclosure prototyping at UT Austin's Hello Maker Lab.
@@ -23,7 +24,8 @@ Woah, a test square appeared.
 
 Let's make it move around!
 
-https://github.com
+https://github.com/user-attachments/assets/6d0b77b4-d083-4484-931e-37dbe30c499b
+
 
 #### 4. This is an assembly of the interlocking tabbed cardboard box (from TabbedBoxMaker) which we created to house all of our internal ESP32, wiring, and other display components.
 

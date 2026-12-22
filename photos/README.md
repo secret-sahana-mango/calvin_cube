@@ -43,3 +43,9 @@ https://github.com/user-attachments/assets/6d0b77b4-d083-4484-931e-37dbe30c499b
   <img src="05_enclosure_interior.png" height="250" alt="Enclosure Interior" />
   <img src="06_all_components_inside.png" height="250" alt="All Components Inside" />
 </p>
+
+#### 5. We then put all the components inside the box, programmed the display matrix, and connected the joystick to create a functional prototype! This is what Level 3 looks like (we used the hand-operated joystick for testing purposes).
+
+https://github.com/user-attachments/assets/d3fa9802-940e-4f6d-93f5-eac305ad9e19
+
+

@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <time.h>
 
-#define R1_PIN 4  // (Pins remain identical to your working setup)
+#define R1_PIN 4
 #define G1_PIN 26
 #define B1_PIN 25
 #define R2_PIN 27
@@ -46,24 +46,22 @@ void setup() {
 void loop() {
   dma_display->clearScreen();
 
-  // Draw target in the active corner
   int x = 0, y = 0;
-  if (target_corner == 1) x = 64 - BOX_SIZE;        // Top-Right
-  else if (target_corner == 2) y = 32 - BOX_SIZE;   // Bottom-Left
-  else if (target_corner == 3) { x = 64 - BOX_SIZE; y = 32 - BOX_SIZE; } // Bottom-Right
+  if (target_corner == 1) x = 64 - BOX_SIZE;        // rop right
+  else if (target_corner == 2) y = 32 - BOX_SIZE;   // bottom left
+  else if (target_corner == 3) { x = 64 - BOX_SIZE; y = 32 - BOX_SIZE; } //bottom right
 
   dma_display->fillRect(x, y, BOX_SIZE, BOX_SIZE, cvi_red);
 
-  // Read Joystick
   int X_in = analogRead(JOY_X);
   int Y_in = analogRead(JOY_Y);
   bool success = false;
 
-  // Check if joystick matches the active corner
-  if (target_corner == 0 && X_in < 1500 && Y_in < 1500) success = true; // Up-Left
-  if (target_corner == 1 && X_in > 3000 && Y_in < 1500) success = true; // Up-Right
-  if (target_corner == 2 && X_in < 1500 && Y_in > 3000) success = true; // Down-Left
-  if (target_corner == 3 && X_in > 3000 && Y_in > 3000) success = true; // Down-Right
+  //check if joystick = corner
+  if (target_corner == 0 && X_in < 1500 && Y_in < 1500) success = true;
+  if (target_corner == 1 && X_in > 3000 && Y_in < 1500) success = true;
+  if (target_corner == 2 && X_in < 1500 && Y_in > 3000) success = true;
+  if (target_corner == 3 && X_in > 3000 && Y_in > 3000) success = true;
 
   if (success) {
     //reward

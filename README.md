@@ -1,51 +1,84 @@
-# Calvin Cube: Accessible Multisensory Interface
+# Calvin Cube
 
-Embedded C++ firmware and hardware documentation for an assistive sensory game device co-designed for Calvin, a kindergartener with cortical visual impairment (CVI) and motor control challenges. Built during the UT Austin High School Research Academy (HSRA) in the Hello Maker Lab, expanding on earlier undergraduate prototypes.
+A foot-controlled LED game console built for a young learner with Cortical Visual Impairment (CVI). We developed this through UT Austin's High School Research Academy (HSRA) and Hello Maker Studio in collaboration with Rosedale School.
 
-## Project Overview
+[Drag and drop photos/final_vid.mp4 here in the GitHub editor]
 
-The Calvin Cube pairs a foot-controlled analog joystick with a 64x32 RGB LED matrix to create high-contrast, interactive games aimed at encouraging visual tracking and motor coordination. 
+### Research Poster
+<a href="./poster.png">
+  <img src="./poster.png" width="700" alt="UT Austin HSRA Research Poster"/>
+</a>
 
-### Game Modes
-The firmware includes three distinct game modes developed and tested in the Arduino IDE:
-* **Level 1: Corner Finder**
-* **Level 2: Direction Matcher**
-* **Level 3: Target Hunting** *(Primary active mode)* — The user guides a 4x4 blue square across the 64x32 display using the joystick to hit randomly spawned 8x8 yellow targets. 
+---
 
-## Hardware & Wiring Architecture
+## Why We Built This
+Our co-designer, Calvin*, is a pre-kindergarten student at Rosedale School with Cortical Visual Impairment (CVI) and limited fine-motor control. Because kids with CVI often deal with visual crowding on standard screens, we researched accessible interfaces and designed a game layout using large, high-contrast geometric shapes on a dark 64x32 RGB LED matrix paired with simple audio cues.
 
-* **Microcontroller:** Adafruit ESP32 Feather V2
-* **Display:** 64x32 HUB75 RGB LED Matrix (1/16 scan rate)
-* **Input:** QYF-860 2-Axis Analog Joystick (12-bit ADC resolution)
-* **Audio (In Progress):** MAX98357A I2S Amplifier + Speaker (`audio_raw[]` PCM waveform array included in firmware for auditory feedback)
-* **Enclosure:** Custom laser-cut housing generated via `TabbedBoxMaker` (`275.7 x 147.7 x 100 mm`) and 3D-printed joystick mounts.
+When we started testing our early prototypes, we realized a standard hand-held joystick column was too hard for Calvin to grip and control consistently. Because he has strong left-foot mobility, we redesigned the controller into a flat, custom-measured 3D-printed foot pedal so he could play on his own.
 
-### Confirmed ESP32 Feather V2 → HUB75 Pinout
-Because the Feather V2 reassigns several default GPIO pins (and pins 34, 36, and 39 are input-only), the matrix mapping was custom-configured as follows:
+---
 
-| HUB75 Signal | Feather V2 Pin | GPIO | Notes |
-| :--- | :--- | :--- | :--- |
-| **R1 / G1 / B1** | A5 / A0 / A1 | 4 / 26 / 25 | Upper half RGB data |
-| **R2 / G2 / B2** | D27 / D33 / D14 | 27 / 33 / 14 | Lower half RGB data |
-| **A / B / C / D** | D15 / D32 / SDA / SCL | 15 / 32 / SDA / SCL | Row address lines (`E_PIN = -1` for 1/16 scan) |
-| **LAT / OE / CLK** | MOSI / SCK / MISO | MOSI / SCK / MISO | Control signals (clock lowered to `10 MHz` for stability) |
-| **JOY_X / JOY_Y** | A2 / A3 | 34 / 39 | Input-only ADC1 pins for analog joystick |
+## What Went Wrong & How We Debugged It
+Getting the 64x32 LED matrix to talk to the Adafruit ESP32 Feather V2 took way more low-level debugging than we expected. We started with the `PxMatrix` library, which immediately threw ESP32 SPI struct errors (`miso_dlen` vs. `ms_dlen`) and hard-coded pin conflicts. After checking the half-scan (1/16) RAM requirements, we switched over to `ESP32-HUB75-MatrixPanel-DMA`, remapped input-only pins (GPIO 34, 36, and 39) to safe outputs, and lowered the I2S clock to 10 MHz (`HZ_10M`) with `clkphase` alignment so the 3.3V signals wouldn't decay.
 
-## Engineering & Debugging Notes
+Even after the code compiled, our early breadboard tests swapped red and green channels and dropped blue completely. Instead of guessing, we logged every color output in a spreadsheet and used a multimeter to run reverse continuity checks across every ribbon and jumper segment until we caught a reversed ribbon pinout. Once the breadboard setup was stable, we soldered the ESP32, MAX98357A speaker amp, and joystick onto a color-coded protoboard so wires wouldn't wiggle loose.
 
-* **Library Migration (`PxMatrix` → `ESP32-HUB75-MatrixPanel-DMA`):** Initially tested `PxMatrix`, which threw SPI register compilation errors (`miso_dlen`/`mosi_dlen`) on newer ESP32 board cores and lacked flexible RGB pin definitions. Switched to `ESP32-HUB75-MatrixPanel-DMA` (with `Adafruit_GFX`) to support custom pin mapping and DMA driving.
-* **Color Channel & Ribbon Diagnostics:** Early hardware tests showed inverted Red/Green outputs and a dead Blue channel. Systematic backward continuity testing isolated a misaligned ribbon-to-breadboard pin order, which was resolved after rewiring and transferring components to a protoboard.
-* **Joystick Deadzone & Calibration:** Serial Monitor testing revealed resting analog values drifting near `~2900` (on a 0–4095 scale) rather than exact center, causing the player sprite to drift toward the bottom-right. Implemented threshold deadzones (`< 1500` and `> 3500`) to eliminate drift.
+For the controls, reading raw 12-bit analog values (`0-4095`) from the QYF-860 joystick in the serial monitor showed that the resting baseline drifted around ~2900 instead of sitting cleanly at the midpoint. We set directional deadzone thresholds (`<1500` and `>3500`) in the main loop so coarse foot movements would map cleanly to 2D cursor movement. On the physical side, we went through multiple Onshape iterations to get the foot pedal dimensions right and used the `TabbedBoxMaker` CLI tool to generate interlocking laser-cut panels for the enclosure.
 
-## Dependencies & Setup
+---
 
-1. Install the **Arduino IDE** with the **ESP32 board package** (selecting *Adafruit ESP32 Feather V2*).
-2. Install the required libraries via the Arduino Library Manager:
-   * `ESP32-HUB75-MatrixPanel-DMA`
-   * `Adafruit GFX Library` (and `Adafruit BusIO`)
-3. Flash the desired game sketch to the Feather V2 via USB. *(Note: Each level currently runs as a separate sketch while a hardware mode-switch button is being integrated.)*
+## Repository Contents
 
-## Future Work
-* Add a physical tactile switch on an analog input pin to toggle between Levels 1, 2, and 3 without reflashing.
-* Finalize I2S speaker output (and optional haptic vibration motors) for multisensory feedback on target hits.
-* Move from cardboard prototyping to a laser-cut plywood enclosure with an acrylic protective screen cover for classroom durability.
+| Folder | What's Inside | Preview |
+| :--- | :--- | :---: |
+| [firmware/](./firmware) | Arduino C++ code for the ESP32 Feather V2, including the main game loop for three progressive modes and joystick calibration tests. | <img src="photos/03_matrix_working.png" width="160"/> |
+| [hardware/](./hardware) | Pinout mapping spreadsheet and full wiring schematic for the ESP32, HUB75 LED matrix, QYF-860 joystick, and MAX98357A speaker amp. | <img src="hardware/wiring_diagram.png" width="160"/> |
+| [cad/](./cad) | Onshape 3D-printed parts, documenting our iterations from a hand joystick to the custom foot pedal and internal ESP32 mounting bracket. | <img src="photos/01_ribbon_wiring.png" width="160"/> |
+| [laser_cut/](./laser_cut) | xTool Creative Space (.xcs) files and CLI commands used to generate the interlocking cardboard enclosure with TabbedBoxMaker. | <img src="photos/05_enclosure_interior.png" width="160"/> |
+| [photos/](./photos) | Build progression photos and demo videos from breadboard debugging to the finished prototype. | <img src="photos/06_all_components_inside.png" width="160"/> |
+
+---
+
+## Game Modes
+1. **Corner Finder:** Spawns a large stationary red square (14x14) in one of the four corners. Pushing the foot pedal diagonally toward that corner flashes the screen green.
+2. **Direction Matcher:** Moves a red square (12x12) slowly in one direction (up, down, left, or right). Pushing the pedal in the matching direction flashes green and spawns a new round.
+3. **Target Hunting:** A 2D steering game where the player guides a small blue square (4x4) around the screen to hit randomly spawned yellow targets (8x8) with non-overlapping spawn checks.
+
+---
+
+## Bill of Materials
+
+| Part | Role | Approx. Cost |
+| :--- | :--- | :---: |
+| Adafruit ESP32 Feather V2 | Main microcontroller (12-bit ADC, I2S DMA) | ~$20 |
+| 64x32 RGB LED Matrix (HUB75, P4) | High-brightness, 1/16 scan display | ~$25 |
+| QYF-860 Analog Joystick | 2-axis directional input | ~$5 |
+| Adafruit MAX98357A I2S Amp + Speaker | Audio feedback and reward cues | ~$10 |
+| 5V 4A Power Supply & Protoboard/Wiring | Dedicated matrix power and soldered bus | ~$10 |
+| PLA Filament & 4mm Cardboard | 3D-printed pedal/bracket and laser-cut box | ~$5 |
+| **Total** | | **~$75** |
+
+---
+
+## Team & Roles
+- **Sahana Ranganathan:** Researched CVI interface design and built the game layout, wrote the main C++ game loop, handled the HUB75 DMA library migration and 12-bit joystick calibration, designed the Onshape 3D CAD parts (foot pedal and ESP32 mount), generated the tabbed enclosure via CLI, and helped run spreadsheet/multimeter diagnostics.
+- **Elaine Mathew:** Designed the hardware stack architecture, mapped the ESP32-to-HUB75 and MAX98357A pinouts, handled breadboard-to-protoboard soldering and wiring integration, and ran multimeter continuity debugging.
+
+Mentored by **Professor Patrick Benfield** at UT Austin's Hello Maker Studio (College of Natural Sciences, High School Research Academy).
+
+## Acknowledgments
+Thanks to Professor Patrick Benfield and the Hello Maker Studio staff for lab access and guidance, the UT Austin undergraduate team whose initial research we built upon, Calvin and the staff at Rosedale School, and our morning HSRA cohort.
+
+## What We'd Do Next
+- Upgrade the enclosure from 0.16" cardboard to laser-cut plywood with a 3D-printed bezel and clear acrylic screen cover so it holds up in a classroom.
+- Wire up a physical mode-switch button so teachers can change game levels without re-uploading code.
+- Log reaction times and target-hit accuracy across sessions to see if we can quantitatively measure visual-motor progress over time.
+
+## References
+- Chang, M. Y., Merabet, L. B., Borchert, M., et al. (2024). *Special Commentary: Cerebral/Cortical Visual Impairment Working Definition.* Ophthalmology, 131(12), 1359–1365.
+- Perkins School for the Blind. (2021). *Understanding CVI: What it is & why it’s an enormous crisis.*
+
+## License
+MIT License — see [LICENSE](./LICENSE).
+
+_*Calvin is a pseudonym._

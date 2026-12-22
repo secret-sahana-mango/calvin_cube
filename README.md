@@ -1,6 +1,6 @@
 # Calvin Cube
 
-A foot-operated multisensory feedback device built for a young learner with Cortical Visual Impairment (CVI). We developed this through UT Austin's High School Research Academy (HSRA) and Hello Maker Studio in collaboration with Rosedale School.
+A foot-operated multisensory feedback device built for a young learner with Cortical Visual Impairment (CVI). Following our crash course into assistive design in engineering principles, we developed this through UT Austin's High School Research Academy (HSRA) and Hello Maker Studio in collaboration with Rosedale School.
 
 https://github.com/user-attachments/assets/195aeede-99c0-44bd-8621-6f49373b18be
 

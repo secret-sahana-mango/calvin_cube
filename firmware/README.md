@@ -1,30 +1,33 @@
 # Firmware & Hardware Test Sketches
 
-Embedded C++ programs written in the Arduino IDE for the **Adafruit ESP32 Feather V2** to read analog joystick inputs and drive the **64x32 HUB75 RGB LED matrix**.
+These are the embedded C++ programs written into the Arduino IDE for the **Adafruit ESP32 Feather V2** to read analog joystick inputs and drive the **64x32 HUB75 RGB LED matrix**.
 
-*(Note: Because a physical mode-switch button is still being integrated into the hardware, each game level currently runs as a standalone sketch.)*
 
-## Progressive Game Modes
+## Game Modes - Individual and Unified
 
-In order to reflect a young child's improving hand-eye coordination and skills, we decided to ___________________.
+In order to reflect the combination of a young child's improving hand-eye coordination and skills, a patient with CVI's need for simple but bright visual interfaces, and a need for task-based motivation, we decided to make the main loop of our interface a series of basic geometric games progressing in difficulty.
 
-**[level1_corner_finder.cpp](level1_corner_finder.cpp)**
-* **Level 1: Corner Finder**: In this level, a large (14x14), stationary red square is randomly spawned in one of the four corners of the display. The user must push the foot joystick diagonally toward the active corner in order to trigger a full-screen green reward flash and select a new corner.
+**[Level 1: Corner Finder](game_mode_1.cpp)**: In this level, a large (14x14), stationary red square is randomly spawned in one of the four corners of the display. The user must push the foot joystick diagonally toward the active corner in order to trigger a full-screen green reward flash and select a new corner.
 
-**[level2_direction_matcher.cpp](level2_direction_matcher.cpp)**
-* **Level 2: Direction Matcher** — Displays a large (`12x12`), high-brightness red square moving slowly in a set direction (Up, Down, Left, or Right). Pushing the joystick in the matching direction flashes the display green before spawning a new path.
+**[Level 2: Direction Matcher](game_mode_2.cpp.cpp)**: A large (12x12), high-brightness red square is moving slowly in a set direction (Up, Down, Left, or Right). Pushing the joystick in the matching direction flashes the display green before spawning a new random direction for the red square.
 
-**[`game_mode.cpp`](game_mode.cpp)**
-* **Level 3: Target Hunting** *(this is our main active mode as it works the best!)* — Combines full 2D steering with collision detection. Guides a `4x4` blue player square using deadzone thresholds (`< 1500` and `> 3500`) to hit randomly spawned `8x8` yellow targets (`generateObstacle()`).
+**[Level 3: Target Hunting](game_mode.cpp)**: (this is our main active mode as it works the best!)* This level combines 2D steering with collision detection! The player guides a small (4x4) blue player square to hit randomly spawned 8x8 yellow targets.
+
+*(Note: Because a physical mode-switch button is still being integrated into the hardware, we also provided each game level as a standalone sketch.)*
+
+However, we also have a (work in progress) unified game mode which displays a start menu and allows the user to choose a level: **[Unified Game Mode](unified_game_modes.cpp)**
 
 ## Hardware Calibration & Diagnostic Tests
 
-* **[`test_hub75_init.cpp`](test_hub75_init.cpp)** | **Display & Color Calibration Test** — Maps all 14 HUB75 pins to the Feather V2, sets `clkphase = true` and `i2sspeed = HZ_10M`, and sweeps a `6x6` color-cycling square across the `64x32` display to verify RGB channels and row addressing.
-* **[`test_qyf_init.cpp`](test_qyf_init.cpp)** | **Joystick Serial Calibration Test** — Reads raw 12-bit analog values (`0–4095`) from the QYF-860 joystick (`GPIO 34` / `A2` for X, `GPIO 39` / `A3` for Y) and prints them to the Serial Monitor (`115200` baud) to measure resting ADC drift (`~2900`) and tune deadzones.
+**[Display & Color Calibration Test: `test_hub75_init.cpp`](test_hub75_init.cpp)**
+* This was our initial test to map the HUB75 to ESP32 pins.
+
+**[Joystick Serial Calibration Test: `test_qyf_init.cpp`](test_qyf_init.cpp)**
+* In order to measure the resting drift of the controller, this test reads raw 12-bit analog values from the QYF-860 joystick and prints them to the Serial Monitor. We used this to tune our 'deadzones'.
 
 ## Libraries & Board Setup
 
 1. **Board:** Adafruit ESP32 Feather V2 (via Arduino ESP32 board package).
 2. **Libraries:**
-   * **`ESP32-HUB75-MatrixPanel-DMA`** (chosen over `PxMatrix`, which caused ESP32 SPI compilation errors and lacked flexible RGB pin definitions).
-   * **`Adafruit GFX Library`** & **`Adafruit BusIO`**.
+   * **ESP32-HUB75-MatrixPanel-DMA** (chose this over PxMatrix, which caused compilation errors with the ESP32 SPI and also didn't allow us to customize our RGB pin definitions).
+   * **Adafruit GFX Library** & **Adafruit BusIO** :D.

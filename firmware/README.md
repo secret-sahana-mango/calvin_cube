@@ -1,6 +1,6 @@
 # Firmware & Hardware Test Sketches
 
-These are the embedded C++ programs written into the Arduino IDE for the **Adafruit ESP32 Feather V2** to read analog joystick inputs and drive the **64x32 HUB75 RGB LED matrix**.
+These are the embedded C++ programs I coded into the Arduino IDE for the **Adafruit ESP32 Feather V2** to read analog joystick inputs and drive the **64x32 HUB75 RGB LED matrix**.
 
 
 ## Game Modes - Individual and Unified
@@ -11,7 +11,7 @@ In order to reflect the combination of a young child's improving hand-eye coordi
 
 **[Level 2: Direction Matcher](game_mode_2.cpp.cpp)**: A large (12x12), high-brightness red square is moving slowly in a set direction (Up, Down, Left, or Right). Pushing the joystick in the matching direction flashes the display green before spawning a new random direction for the red square.
 
-**[Level 3: Target Hunting](game_mode.cpp)**: (this is our main active mode as it works the best!)* This level combines 2D steering with collision detection! The player guides a small (4x4) blue player square to hit randomly spawned 8x8 yellow targets.
+**[Level 3: Target Hunting](game_mode.cpp)**: (this is the main active mode as it works the best!)* This level combines 2D steering with collision detection! The player guides a small (4x4) blue player square to hit randomly spawned 8x8 yellow targets.
 
 *(Note: Because a physical mode-switch button is still being integrated into the hardware, we also provided each game level as a standalone sketch.)*
 
@@ -20,10 +20,10 @@ However, we also have a (work in progress) unified game mode which displays a st
 ## Hardware Calibration & Diagnostic Tests
 
 **[Display & Color Calibration Test: `test_hub75_init.cpp`](test_hub75_init.cpp)**
-* This was our initial test to map the HUB75 to ESP32 pins.
+* This was my initial test to map the HUB75 to ESP32 pins.
 
 **[Joystick Serial Calibration Test: `test_qyf_init.cpp`](test_qyf_init.cpp)**
-* In order to measure the resting drift of the controller, this test reads raw 12-bit analog values from the QYF-860 joystick and prints them to the Serial Monitor. We used this to tune our 'deadzones'.
+* In order to measure the resting drift of the controller, this test reads raw 12-bit analog values from the QYF-860 joystick and prints them to the Serial Monitor. I used this to tune our 'deadzones'.
 
 ## Libraries & Board Setup
 

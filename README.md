@@ -4,6 +4,7 @@ A foot-operated multisensory feedback device built for a young learner with Cort
 
 https://github.com/user-attachments/assets/195aeede-99c0-44bd-8621-6f49373b18be
 
+^played using the hand-operated controller for demonstration purposes.
 
 ### Research Poster
 <a href="./poster.png">

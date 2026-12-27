@@ -31,7 +31,7 @@ On the physical side, we went through multiple Onshape iterations to get the foo
 
 ---
 
-## Repository Contents
+## Repository contents
 
 | Folder | Contents | Preview :D |
 | :--- | :--- | :---: |
@@ -43,14 +43,14 @@ On the physical side, we went through multiple Onshape iterations to get the foo
 
 ---
 
-## Game Modes
+## Game modes
 1. **Corner Finder:** A large stationary red square is spawned in one of the four corners. Pushing the foot pedal diagonally toward that corner flashes the screen green.
 2. **Direction Matcher:** A large red square is moving slowly in one direction (up, down, left, or right). Pushing the pedal in the matching direction flashes green and spawns a new round.
 3. **Target Hunting:** The player guides a small blue square around the screen to hit randomly spawned medium-sized yellow targets (which will cause a green flash and the instantiation of a new round).
 
 ---
 
-## Bill of Materials
+## Bill of materials
 
 | Part | Role | Approx. Cost |
 | :--- | :--- | :---: |
@@ -64,7 +64,7 @@ On the physical side, we went through multiple Onshape iterations to get the foo
 
 ---
 
-## Team & Roles
+## Team & roles
 - **Sahana R:** Researched CVI interface design and built the game layout, wrote the main C++ game loop, handled the HUB75 DMA library migration and 12-bit joystick calibration, designed the Onshape 3D CAD parts (specifically, the foot pedal and ESP32 mount), generated the tabbed enclosure via PowerShell, and helped run spreadsheet and multimeter diagnostics during the initial hardware debugging phases.
 - **Elaine M:** Researched components to design the hardware stack architecture, mapped the ESP32-to-HUB75 and MAX98357A pinouts, handled breadboard-to-protoboard soldering and wiring integration, and ran multimeter continuity debugging.
 

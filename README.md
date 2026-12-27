@@ -5,7 +5,9 @@ A foot-operated multisensory feedback device built for a young learner with Cort
 https://github.com/user-attachments/assets/195aeede-99c0-44bd-8621-6f49373b18be
 
 ^played using the hand-operated controller for easier video logistics.
-### Research Poster
+
+### Research poster
+_Presented at UT Austin's HSRA Symposium (July 2026)._
 <a href="./poster.png">
   <img src="./poster.png" width="700" alt="UT Austin HSRA Research Poster"/>
 </a>
@@ -23,7 +25,7 @@ To bridge that gap, we built the Calvin Cube: an interactive sensory device tail
 ## Engineering & debugging process
 Getting the 64x32 LED matrix to communicate with the Adafruit ESP32 Feather V2 took way more low-level debugging than we initially anticipated. We started with the PxMatrix library, which immediately threw ESP32 SPI struct errors (specifically, incompatibility with miso_dlen vs. ms_dlen) and hard-coded pin conflicts (we were not able to customize our GPIO pins). After checking the RAM requirements, we switched over to our current ESP32-HUB75-MatrixPanel-DMA and reconfigured the input-only pins to safer outputs.
 
-Even after the initial code compiled onto the matrix, our early breadboard tests inexplicably swapped red and green channels and dropped blue completely. To systematically find the source of the issue, we logged every color output in a spreadsheet and used a multimeter to run reverse continuity checks across every ribbon and jumper segment until we _finally_ caught a reversed ribbon pinout. Once the breadboard setup was more stable, we soldered the ESP32, MAX98357A speaker amp, and joystick onto a color-coded protoboard to prevent wires from coming loose during testing and operation.
+Even after the initial code compiled onto the matrix, our early breadboard tests inexplicably swapped red and green channels and lacked any blue outputs. To systematically find the source of the issue, we logged every color output in a spreadsheet and used a multimeter to run reverse continuity checks across every ribbon and jumper segment until we _finally_ caught a reversed ribbon pinout. Once the breadboard setup was more stable, we soldered the ESP32, MAX98357A speaker amp, and joystick onto a color-coded protoboard to prevent wires from coming loose during testing and operation.
 
 As for the controls, a simple program reading raw 12-bit analog values from the QYF-860 joystick in the Serial Monitor indicated to us that the joystick's resting baseline was drifting around 2900 pixels instead of remaining at the midpoint by default. We worked around this by setting directional deadzone thresholds in the main loop so foot movements would more cleanly produce cursor movement and so that a lack of foot movement would produce a resting cursor.
 
@@ -65,8 +67,8 @@ On the physical side, we went through multiple Onshape iterations to get the foo
 ---
 
 ## Team & roles
-- **Sahana R:** Researched CVI interface design and built the game layout, wrote the main C++ game loop, handled the HUB75 DMA library migration and 12-bit joystick calibration, designed the Onshape 3D CAD parts (specifically, the foot pedal and ESP32 mount), generated the tabbed enclosure via PowerShell, and helped run spreadsheet and multimeter diagnostics during the initial hardware debugging phases.
-- **Elaine M:** Researched components to design the hardware stack architecture, mapped the ESP32-to-HUB75 and MAX98357A pinouts, handled breadboard-to-protoboard soldering and wiring integration, and ran multimeter continuity debugging.
+- **Sahana R:** Researched CVI interface design and built the game layout, wrote the main C++ game loop, handled the HUB75 DMA library migration and 12-bit joystick calibration, designed the Onshape 3D CAD parts (specifically, the foot pedal and ESP32 mount), generated the tabbed enclosure via PowerShell, and ran spreadsheet and multimeter diagnostics during the initial hardware debugging phases.
+- **Elaine M:** Researched components to design the hardware stack architecture, mapped the ESP32-to-HUB75 and MAX98357A pinouts, handled breadboard-to-protoboard soldering and wiring integration, assembled components into laser-cut box, and directed multimeter continuity debugging.
 
 Mentored by **Professor Patrick Benfield** at UT Austin's Hello Maker Studio (College of Natural Sciences, High School Research Academy).
 
